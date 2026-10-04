@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Story of tiny-blog</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fff8ec; --surface: #ffffff; --ink: #1d1b16; --ink2: #55514a; --muted: #8a857c;
+  --line: #eadfca; --accent: #ff7a45; --band: #f6eedd; --band2: #efe6d2; --barc: #2a78d6; --tagc: #c2410c;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #17160f; --surface: #1f1e1a; --ink: #ffffff; --ink2: #c3c2b7; --muted: #8f8d84;
+    --line: #34322b; --accent: #ff8a5c; --band: #24231d; --band2: #2b2a23; --barc: #3987e5; --tagc: #ff9d6e;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17160f; --surface: #1f1e1a; --ink: #ffffff; --ink2: #c3c2b7; --muted: #8f8d84;
+  --line: #34322b; --accent: #ff8a5c; --band: #24231d; --band2: #2b2a23; --barc: #3987e5; --tagc: #ff9d6e;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.75; font-size: 16px; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.3; margin: 8px 0; }
+h2 { font-size: 26px; margin: 56px 0 8px; display: flex; gap: 10px; align-items: center; }
+h2 .num { background: var(--accent); color: #fff; border-radius: 999px; width: 40px; height: 40px;
+  display: inline-grid; place-items: center; font-size: 20px; flex: none; }
+code { font-family: ui-monospace, monospace; font-size: .9em; }
+.lead { color: var(--ink2); margin: 0 0 16px; }
+.hero { background: var(--surface); border: 3px solid var(--line); border-radius: 24px; padding: 24px; }
+.period { display: inline-block; background: var(--accent); color: #fff; padding: 2px 14px; border-radius: 999px; font-weight: bold; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
+.stat { background: var(--bg); border-radius: 16px; padding: 14px 16px; text-align: center; }
+.stat b { font-size: 40px; display: block; line-height: 1.2; }
+.stat span { color: var(--ink2); font-size: 15px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; align-items: center;
+  background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 20px; }
+.about .pic { font-size: 56px; line-height: 1; }
+.about p { margin: 8px 0; }
+.diagram { width: 100%; height: auto; display: block; }
+.diagram .box { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+.diagram .stage { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.diagram .label { fill: var(--ink); font-size: 15px; font-weight: bold; text-anchor: middle; }
+.diagram .sub { fill: var(--ink2); font-size: 12px; text-anchor: middle; }
+.diagram .flow { stroke: var(--ink2); stroke-width: 2; fill: none; marker-end: url(#arrow); }
+.diagram .hook { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.diagram .arrowhead { fill: var(--ink2); }
+.legend { font-size: 14px; color: var(--ink2); margin: 8px 0 0; }
+.tlbox { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 14px; overflow-x: auto; }
+.tl { width: 100%; min-width: 640px; height: auto; display: block; }
+.tl .band { fill: var(--band); }
+.tl .band.alt { fill: var(--band2); }
+.tl .chn { fill: var(--muted); font-size: 13px; font-weight: bold; text-anchor: middle; }
+.tl .bar { fill: var(--barc); }
+.tl .hit { fill: transparent; }
+.tl .hb:hover .bar { opacity: .75; }
+.tl .tick { fill: var(--muted); font-size: 12px; }
+.tl .year { fill: var(--ink2); font-size: 13px; font-weight: bold; }
+.tl .tag line { stroke: var(--tagc); stroke-width: 2; stroke-dasharray: 3 3; }
+.tl .tag text { fill: var(--tagc); font-size: 12px; font-weight: bold; text-anchor: middle; }
+.story { position: relative; display: grid; gap: 20px; }
+.story::before { content: ""; position: absolute; left: 31px; top: 8px; bottom: 8px; width: 4px; background: var(--line); border-radius: 2px; }
+.chap { position: relative; display: flex; gap: 16px; }
+.marker { flex: none; width: 66px; display: flex; justify-content: center; }
+.marker span { width: 66px; height: 66px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent);
+  display: grid; place-items: center; font-size: 30px; }
+.cbody { flex: 1; min-width: 0; background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 18px; }
+.when { margin: 0; color: var(--muted); font-size: 14px; }
+.rel { display: inline-block; margin-left: 6px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--tagc); color: var(--tagc); font-weight: bold; }
+.chap h3 { margin: 2px 0 4px; font-size: 22px; line-height: 1.4; }
+.clead { margin: 0 0 6px; color: var(--ink2); }
+.did { margin: 8px 0; padding-left: 1.2em; }
+.did li { margin: 2px 0; }
+.why { background: var(--bg); border-radius: 14px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+.why ul { margin: 4px 0 0; padding-left: 1.2em; }
+.why .src { color: var(--muted); font-size: 13px; }
+.shape { margin: 8px 0; font-size: 15px; color: var(--ink2); }
+.stack { display: flex; gap: 2px; height: 14px; margin: 10px 0 4px; }
+.seg { display: block; height: 100%; min-width: 3px; }
+.seg:first-child { border-radius: 4px 0 0 4px; }
+.seg:last-child { border-radius: 0 4px 4px 0; }
+.seg:only-child { border-radius: 4px; }
+.minis { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--ink2); }
+.mini i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+details { margin-top: 8px; font-size: 14px; }
+summary { cursor: pointer; color: var(--muted); }
+.log { padding-left: 1.6em; color: var(--ink2); line-height: 1.6; max-height: 360px; overflow: auto; }
+.log time, .log code { font-family: ui-monospace, monospace; color: var(--muted); font-size: 12px; }
+.log .k { font-size: 11px; border: 1.5px solid var(--c); border-radius: 6px; padding: 0 4px; color: var(--ink); }
+.how { margin-top: 56px; font-size: 14px; color: var(--ink2); background: var(--surface); border-radius: 16px; padding: 16px 20px; line-height: 1.7; }
+.how h2 { font-size: 18px; margin: 0 0 6px; }
+.how code { font-size: 12px; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 4px 10px;
+  border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .1s; z-index: 10; }
+@media (max-width: 640px) {
+  .about { grid-template-columns: 1fr; }
+  .story::before { left: 21px; }
+  .marker, .marker span { width: 46px; height: 46px; font-size: 22px; }
+  .chap { gap: 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <span class="period">Entire history · 2024-03-02 – 2026-09-13</span>
+  <h1>The story of tiny-blog</h1>
+  <p class="lead">How a one-file script grew into a small blog workshop, told chapter by chapter from its git history.</p>
+  <div class="stats">
+    <div class="stat"><b>47</b><span>commits</span></div>
+    <div class="stat"><b>5</b><span>chapters</span></div>
+    <div class="stat"><b>4</b><span>releases (tags)</span></div>
+    <div class="stat"><b>3</b><span>people</span></div>
+  </div>
+</section>
+
+<h2><span class="num">1</span>What this repository is</h2>
+<p class="lead">As it stands at the end of the period.</p>
+<div class="about">
+  <div>
+    <p><b>A small blog workshop.</b> You keep your posts as Markdown files; tiny-blog turns them into a finished website you can upload anywhere.</p>
+    <p>Posts pass through three stages — read, render, write — like a manuscript going from editor to typesetter to printer. Themes decide the look, and plugins can step in between stages.</p>
+  </div>
+  <div>
+    <svg viewBox="0 0 560 300" class="diagram" role="img" aria-label="Posts flow through load, render and write into the site; themes feed render; plugins hook between stages; a cache sits beside write">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+      <rect class="box" x="10" y="120" width="90" height="60" rx="12"/>
+      <text class="label" x="55" y="148">posts/</text><text class="sub" x="55" y="166">Markdown</text>
+      <rect class="stage" x="130" y="120" width="90" height="60" rx="12"/>
+      <text class="label" x="175" y="148">Load</text><text class="sub" x="175" y="166">src/load</text>
+      <rect class="stage" x="250" y="120" width="90" height="60" rx="12"/>
+      <text class="label" x="295" y="148">Render</text><text class="sub" x="295" y="166">src/render</text>
+      <rect class="stage" x="370" y="120" width="90" height="60" rx="12"/>
+      <text class="label" x="415" y="148">Write</text><text class="sub" x="415" y="166">src/write</text>
+      <rect class="box" x="480" y="120" width="70" height="60" rx="12"/>
+      <text class="label" x="515" y="148">site/</text><text class="sub" x="515" y="166">HTML</text>
+      <path class="flow" d="M100,150 H128"/><path class="flow" d="M220,150 H248"/><path class="flow" d="M340,150 H368"/><path class="flow" d="M460,150 H478"/>
+      <rect class="box" x="250" y="20" width="90" height="56" rx="12"/>
+      <text class="label" x="295" y="46">themes/</text><text class="sub" x="295" y="63">look</text>
+      <path class="flow" d="M295,76 V118"/>
+      <rect class="box" x="370" y="20" width="90" height="56" rx="12"/>
+      <text class="label" x="415" y="46">cache</text><text class="sub" x="415" y="63">last build</text>
+      <path class="flow" d="M415,76 V118"/>
+      <rect class="box" x="130" y="232" width="330" height="56" rx="12"/>
+      <text class="label" x="295" y="258">plugins/</text><text class="sub" x="295" y="275">e.g. syntax highlighting</text>
+      <path class="hook" d="M235,232 V180"/><path class="hook" d="M355,232 V180"/>
+    </svg>
+    <p class="legend">Orange boxes are the three stages. Solid arrows carry posts and settings; dashed lines are where plugins join in.</p>
+  </div>
+</div>
+
+<h2><span class="num">2</span>Activity over time</h2>
+<p class="lead">Commits per month. Shaded bands are the chapters below; dashed lines are releases (hover for details).</p>
+<div class="tlbox"><svg viewBox="0 0 960 250" class="tl" role="img" aria-label="Commits per month, with chapters and releases"><rect class="band" x="36.0" y="44" width="88.3" height="156" rx="6"/><text x="80.1" y="60" class="chn">1</text><rect class="band alt" x="124.3" y="44" width="176.5" height="156" rx="6"/><text x="212.5" y="60" class="chn">2</text><rect class="band" x="330.2" y="44" width="235.4" height="156" rx="6"/><text x="447.9" y="60" class="chn">3</text><rect class="band alt" x="565.5" y="44" width="235.4" height="156" rx="6"/><text x="683.2" y="60" class="chn">4</text><rect class="band" x="800.9" y="44" width="147.1" height="156" rx="6"/><text x="874.5" y="60" class="chn">5</text><text x="28" y="204.0" class="tick" text-anchor="end">0</text><text x="28" y="151.2" class="tick" text-anchor="end">2</text><text x="28" y="98.4" class="tick" text-anchor="end">4</text><g class="hb" data-tip="2024-03: 4 commits"><rect class="hit" x="36.0" y="44" width="29.4" height="156"/><rect class="bar" x="38.0" y="94.4" width="25.4" height="105.6" rx="3"/></g><g class="hb" data-tip="2024-04: 3 commits"><rect class="hit" x="65.4" y="44" width="29.4" height="156"/><rect class="bar" x="67.4" y="120.8" width="25.4" height="79.2" rx="3"/></g><g class="hb" data-tip="2024-05: 1 commit"><rect class="hit" x="94.8" y="44" width="29.4" height="156"/><rect class="bar" x="96.8" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2024-06: 3 commits"><rect class="hit" x="124.3" y="44" width="29.4" height="156"/><rect class="bar" x="126.3" y="120.8" width="25.4" height="79.2" rx="3"/></g><g class="hb" data-tip="2024-07: 1 commit"><rect class="hit" x="153.7" y="44" width="29.4" height="156"/><rect class="bar" x="155.7" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2024-08: 2 commits"><rect class="hit" x="183.1" y="44" width="29.4" height="156"/><rect class="bar" x="185.1" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2024-09: 1 commit"><rect class="hit" x="212.5" y="44" width="29.4" height="156"/><rect class="bar" x="214.5" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2024-10: 2 commits"><rect class="hit" x="241.9" y="44" width="29.4" height="156"/><rect class="bar" x="243.9" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2024-11: 1 commit"><rect class="hit" x="271.4" y="44" width="29.4" height="156"/><rect class="bar" x="273.4" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2024-12: 0 commits"><rect class="hit" x="300.8" y="44" width="29.4" height="156"/></g><g class="hb" data-tip="2025-01: 2 commits"><rect class="hit" x="330.2" y="44" width="29.4" height="156"/><rect class="bar" x="332.2" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2025-02: 3 commits"><rect class="hit" x="359.6" y="44" width="29.4" height="156"/><rect class="bar" x="361.6" y="120.8" width="25.4" height="79.2" rx="3"/></g><g class="hb" data-tip="2025-03: 1 commit"><rect class="hit" x="389.0" y="44" width="29.4" height="156"/><rect class="bar" x="391.0" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-04: 1 commit"><rect class="hit" x="418.5" y="44" width="29.4" height="156"/><rect class="bar" x="420.5" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-05: 1 commit"><rect class="hit" x="447.9" y="44" width="29.4" height="156"/><rect class="bar" x="449.9" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-06: 1 commit"><rect class="hit" x="477.3" y="44" width="29.4" height="156"/><rect class="bar" x="479.3" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-07: 1 commit"><rect class="hit" x="506.7" y="44" width="29.4" height="156"/><rect class="bar" x="508.7" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-08: 2 commits"><rect class="hit" x="536.1" y="44" width="29.4" height="156"/><rect class="bar" x="538.1" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2025-09: 2 commits"><rect class="hit" x="565.5" y="44" width="29.4" height="156"/><rect class="bar" x="567.5" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2025-10: 0 commits"><rect class="hit" x="595.0" y="44" width="29.4" height="156"/></g><g class="hb" data-tip="2025-11: 1 commit"><rect class="hit" x="624.4" y="44" width="29.4" height="156"/><rect class="bar" x="626.4" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2025-12: 1 commit"><rect class="hit" x="653.8" y="44" width="29.4" height="156"/><rect class="bar" x="655.8" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-01: 1 commit"><rect class="hit" x="683.2" y="44" width="29.4" height="156"/><rect class="bar" x="685.2" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-02: 0 commits"><rect class="hit" x="712.6" y="44" width="29.4" height="156"/></g><g class="hb" data-tip="2026-03: 1 commit"><rect class="hit" x="742.1" y="44" width="29.4" height="156"/><rect class="bar" x="744.1" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-04: 1 commit"><rect class="hit" x="771.5" y="44" width="29.4" height="156"/><rect class="bar" x="773.5" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-05: 1 commit"><rect class="hit" x="800.9" y="44" width="29.4" height="156"/><rect class="bar" x="802.9" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-06: 1 commit"><rect class="hit" x="830.3" y="44" width="29.4" height="156"/><rect class="bar" x="832.3" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-07: 1 commit"><rect class="hit" x="859.7" y="44" width="29.4" height="156"/><rect class="bar" x="861.7" y="173.6" width="25.4" height="26.4" rx="3"/></g><g class="hb" data-tip="2026-08: 2 commits"><rect class="hit" x="889.2" y="44" width="29.4" height="156"/><rect class="bar" x="891.2" y="147.2" width="25.4" height="52.8" rx="3"/></g><g class="hb" data-tip="2026-09: 5 commits"><rect class="hit" x="918.6" y="44" width="29.4" height="156"/><rect class="bar" x="920.6" y="68.0" width="25.4" height="132.0" rx="3"/></g><g class="tag" data-tip="Release 0.1.0 on 2024-05-11"><line x1="109.5" x2="109.5" y1="36" y2="200"/><text x="109.5" y="32">🏷️ 0.1.0</text></g><g class="tag" data-tip="Release 0.2.0 on 2024-11-02"><line x1="286.1" x2="286.1" y1="36" y2="200"/><text x="286.1" y="32">🏷️ 0.2.0</text></g><g class="tag" data-tip="Release 0.3.0 on 2025-08-16"><line x1="550.8" x2="550.8" y1="36" y2="200"/><text x="550.8" y="32">🏷️ 0.3.0</text></g><g class="tag" data-tip="Release 0.4.0 on 2026-09-13"><line x1="933.3" x2="933.3" y1="36" y2="200"/><text x="933.3" y="32">🏷️ 0.4.0</text></g><text x="36.0" y="220" class="year">2024</text><text x="50.7" y="238" class="tick" text-anchor="middle">Mar</text><text x="80.1" y="238" class="tick" text-anchor="middle">Apr</text><text x="168.4" y="238" class="tick" text-anchor="middle">Jul</text><text x="256.6" y="238" class="tick" text-anchor="middle">Oct</text><text x="330.2" y="220" class="year">2025</text><text x="344.9" y="238" class="tick" text-anchor="middle">Jan</text><text x="433.2" y="238" class="tick" text-anchor="middle">Apr</text><text x="521.4" y="238" class="tick" text-anchor="middle">Jul</text><text x="609.7" y="238" class="tick" text-anchor="middle">Oct</text><text x="683.2" y="220" class="year">2026</text><text x="697.9" y="238" class="tick" text-anchor="middle">Jan</text><text x="786.2" y="238" class="tick" text-anchor="middle">Apr</text><text x="874.5" y="238" class="tick" text-anchor="middle">Jul</text></svg></div>
+
+<h2><span class="num">3</span>The story, chapter by chapter</h2>
+<p class="lead">Each chapter is a stretch where the work had one direction. Reasons are quoted only where a commit message gave one.</p>
+<div class="story">
+<article class="chap">
+  <div class="marker"><span>🌱</span></div>
+  <div class="cbody">
+    <p class="when">Chapter 1 · Mar 2024 – May 2024 · 8 commits <span class="rel">🏷️ 0.1.0 · 2024-05-11</span></p>
+    <h3>A script that turns notes into pages</h3>
+    <p class="clead">The project began as one script that read a folder of Markdown posts and wrote one HTML page per post.</p>
+    <ul class="did"><li>Started with <code>build.py</code>, a single file that converts every post and writes a plain index page</li><li>Added dates and titles read from the top of each post, so the index could be sorted newest first</li><li>Published 0.1.0 once the author's own blog built with it</li></ul>
+    <div class="why"><b>Why, in the commits' own words</b><ul><li>“Keep the first version to one file so it could be read in one sitting.” <span class="src">— commit <code>e779811</code></span></li></ul></div>
+    <p class="shape">🧩 <b>Shape afterwards:</b> One script, one folder of posts in, one folder of pages out.</p>
+    <div class="stack" role="img" aria-label="Breakdown by kind"><span class="seg" style="width:25.00%;background:var(--s1)" data-tip="Fixes: 2"></span><span class="seg" style="width:50.00%;background:var(--s2)" data-tip="Features: 4"></span><span class="seg" style="width:12.50%;background:var(--s4)" data-tip="Writing: 1"></span><span class="seg" style="width:12.50%;background:var(--s6)" data-tip="Upkeep: 1"></span></div><div class="minis"><span class="mini"><i style="background:var(--s1)"></i>Fixes 2</span> <span class="mini"><i style="background:var(--s2)"></i>Features 4</span> <span class="mini"><i style="background:var(--s4)"></i>Writing 1</span> <span class="mini"><i style="background:var(--s6)"></i>Upkeep 1</span></div>
+    <details><summary>Commit list (8)</summary><ol class="log"><li><time>2024-03-02 21:14</time> <code>e779811</code> <span class="k" style="--c:var(--s2)">Features</span> feat: convert each Markdown post to an HTML page</li>
+<li><time>2024-03-02 22:40</time> <code>6012cc7</code> <span class="k" style="--c:var(--s4)">Writing</span> docs: explain how to run build.py</li>
+<li><time>2024-03-09 10:05</time> <code>03f2582</code> <span class="k" style="--c:var(--s2)">Features</span> feat: write an index page linking every post</li>
+<li><time>2024-03-16 15:31</time> <code>1aeb9bd</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: keep non-ASCII titles readable in file names</li>
+<li><time>2024-04-06 11:20</time> <code>32cb438</code> <span class="k" style="--c:var(--s2)">Features</span> feat: read title and date from the top of each post</li>
+<li><time>2024-04-06 11:52</time> <code>c12d6f4</code> <span class="k" style="--c:var(--s2)">Features</span> feat: sort the index newest first</li>
+<li><time>2024-04-27 20:08</time> <code>ef675dc</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: skip hidden files in the posts folder</li>
+<li><time>2024-05-11 09:44</time> <code>b3af484</code> <span class="k" style="--c:var(--s6)">Upkeep</span> chore(release): 0.1.0</li></ol></details>
+  </div>
+</article>
+<article class="chap">
+  <div class="marker"><span>🎨</span></div>
+  <div class="cbody">
+    <p class="when">Chapter 2 · Jun 2024 – Nov 2024 · 10 commits <span class="rel">🏷️ 0.2.0 · 2024-11-02</span></p>
+    <h3>Themes and a feed</h3>
+    <p class="clead">The look moved out of the code into theme folders, and readers got a feed to follow the blog.</p>
+    <ul class="did"><li>Moved the page HTML out of <code>build.py</code> into templates under <code>themes/</code>, with a default theme</li><li>Added an RSS feed and a page for each month</li><li>Fixed links that broke when the site was served from a sub-folder, then released 0.2.0</li></ul>
+    <div class="why"><b>Why, in the commits' own words</b><ul><li>“Changing the look should not mean editing Python.” <span class="src">— commit <code>f6e3818</code></span></li></ul></div>
+    <p class="shape">🧩 <b>Shape afterwards:</b> The script now reads a theme folder; posts and look are separate.</p>
+    <div class="stack" role="img" aria-label="Breakdown by kind"><span class="seg" style="width:10.00%;background:var(--s1)" data-tip="Fixes: 1"></span><span class="seg" style="width:40.00%;background:var(--s2)" data-tip="Features: 4"></span><span class="seg" style="width:10.00%;background:var(--s3)" data-tip="Tidying: 1"></span><span class="seg" style="width:10.00%;background:var(--s4)" data-tip="Writing: 1"></span><span class="seg" style="width:10.00%;background:var(--s5)" data-tip="Tests: 1"></span><span class="seg" style="width:10.00%;background:var(--s6)" data-tip="Upkeep: 1"></span><span class="seg" style="width:10.00%;background:var(--s7)" data-tip="Merges: 1"></span></div><div class="minis"><span class="mini"><i style="background:var(--s1)"></i>Fixes 1</span> <span class="mini"><i style="background:var(--s2)"></i>Features 4</span> <span class="mini"><i style="background:var(--s3)"></i>Tidying 1</span> <span class="mini"><i style="background:var(--s4)"></i>Writing 1</span> <span class="mini"><i style="background:var(--s5)"></i>Tests 1</span> <span class="mini"><i style="background:var(--s6)"></i>Upkeep 1</span> <span class="mini"><i style="background:var(--s7)"></i>Merges 1</span></div>
+    <details><summary>Commit list (10)</summary><ol class="log"><li><time>2024-06-08 14:02</time> <code>f6e3818</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: move page HTML into templates</li>
+<li><time>2024-06-08 16:45</time> <code>9db54da</code> <span class="k" style="--c:var(--s2)">Features</span> feat: choose a theme folder in the settings file</li>
+<li><time>2024-06-22 10:13</time> <code>2a3f0b4</code> <span class="k" style="--c:var(--s2)">Features</span> feat: ship a default theme</li>
+<li><time>2024-07-13 21:30</time> <code>12bdd9a</code> <span class="k" style="--c:var(--s4)">Writing</span> docs: describe how to write a theme</li>
+<li><time>2024-08-03 09:58</time> <code>f9e6437</code> <span class="k" style="--c:var(--s2)">Features</span> feat: generate an RSS feed</li>
+<li><time>2024-08-03 11:26</time> <code>8ed02b5</code> <span class="k" style="--c:var(--s5)">Tests</span> test: check the feed against sample posts</li>
+<li><time>2024-09-14 20:44</time> <code>6c8154a</code> <span class="k" style="--c:var(--s2)">Features</span> feat: add a page for each month</li>
+<li><time>2024-10-05 13:37</time> <code>9f8e9a2</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: keep links working when served from a sub-folder</li>
+<li><time>2024-10-19 18:21</time> <code>cba7483</code> <span class="k" style="--c:var(--s7)">Merges</span> Merge pull request #4 from example/theme-dark</li>
+<li><time>2024-11-02 10:10</time> <code>4f2ac58</code> <span class="k" style="--c:var(--s6)">Upkeep</span> chore(release): 0.2.0</li></ol></details>
+  </div>
+</article>
+<article class="chap">
+  <div class="marker"><span>🏗️</span></div>
+  <div class="cbody">
+    <p class="when">Chapter 3 · Jan 2025 – Aug 2025 · 12 commits <span class="rel">🏷️ 0.3.0 · 2025-08-16</span></p>
+    <h3>Rebuilt as a pipeline</h3>
+    <p class="clead">The single script was taken apart into three stages — read, render, write — with hooks where plugins can join in.</p>
+    <ul class="did"><li>Split <code>build.py</code> into <code>src/load</code>, <code>src/render</code> and <code>src/write</code>, each a separate stage</li><li>Added plugin hooks between the stages and moved syntax highlighting into the first plugin</li><li>Added tests for every stage before the split, then released 0.3.0</li></ul>
+    <div class="why"><b>Why, in the commits' own words</b><ul><li>“build.py had grown past 1,000 lines and every new feature touched it.” <span class="src">— commit <code>4aa6a12</code></span></li><li>“Tests first, so the split could be checked against the old output.” <span class="src">— commit <code>f23c337</code></span></li></ul></div>
+    <p class="shape">🧩 <b>Shape afterwards:</b> Three stages in <code>src/</code>, plugins in <code>plugins/</code>; <code>build.py</code> is gone.</p>
+    <div class="stack" role="img" aria-label="Breakdown by kind"><span class="seg" style="width:8.33%;background:var(--s1)" data-tip="Fixes: 1"></span><span class="seg" style="width:16.67%;background:var(--s2)" data-tip="Features: 2"></span><span class="seg" style="width:33.33%;background:var(--s3)" data-tip="Tidying: 4"></span><span class="seg" style="width:8.33%;background:var(--s4)" data-tip="Writing: 1"></span><span class="seg" style="width:16.67%;background:var(--s5)" data-tip="Tests: 2"></span><span class="seg" style="width:8.33%;background:var(--s6)" data-tip="Upkeep: 1"></span><span class="seg" style="width:8.33%;background:var(--s7)" data-tip="Merges: 1"></span></div><div class="minis"><span class="mini"><i style="background:var(--s1)"></i>Fixes 1</span> <span class="mini"><i style="background:var(--s2)"></i>Features 2</span> <span class="mini"><i style="background:var(--s3)"></i>Tidying 4</span> <span class="mini"><i style="background:var(--s4)"></i>Writing 1</span> <span class="mini"><i style="background:var(--s5)"></i>Tests 2</span> <span class="mini"><i style="background:var(--s6)"></i>Upkeep 1</span> <span class="mini"><i style="background:var(--s7)"></i>Merges 1</span></div>
+    <details><summary>Commit list (12)</summary><ol class="log"><li><time>2025-01-11 10:31</time> <code>f23c337</code> <span class="k" style="--c:var(--s5)">Tests</span> test: pin the generated pages of the sample site</li>
+<li><time>2025-01-18 14:12</time> <code>4aa6a12</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: split reading posts into src/load</li>
+<li><time>2025-02-01 11:47</time> <code>6dc2f5b</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: split rendering into src/render</li>
+<li><time>2025-02-15 16:05</time> <code>52fa116</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: split writing files into src/write</li>
+<li><time>2025-02-15 17:30</time> <code>e6e7b87</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: remove build.py</li>
+<li><time>2025-03-22 20:19</time> <code>1c4fc6e</code> <span class="k" style="--c:var(--s2)">Features</span> feat: let plugins run between stages</li>
+<li><time>2025-04-12 09:40</time> <code>a798f50</code> <span class="k" style="--c:var(--s2)">Features</span> feat: move syntax highlighting into a plugin</li>
+<li><time>2025-05-24 15:02</time> <code>80be968</code> <span class="k" style="--c:var(--s4)">Writing</span> docs: explain how to write a plugin</li>
+<li><time>2025-06-14 21:11</time> <code>d66583b</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: run plugins in the order the settings list them</li>
+<li><time>2025-07-05 10:28</time> <code>adb77a6</code> <span class="k" style="--c:var(--s5)">Tests</span> test: cover plugin ordering</li>
+<li><time>2025-08-09 13:55</time> <code>5e29a10</code> <span class="k" style="--c:var(--s7)">Merges</span> Merge pull request #11 from example/pipeline</li>
+<li><time>2025-08-16 11:03</time> <code>cac2075</code> <span class="k" style="--c:var(--s6)">Upkeep</span> chore(release): 0.3.0</li></ol></details>
+  </div>
+</article>
+<article class="chap">
+  <div class="marker"><span>⚡</span></div>
+  <div class="cbody">
+    <p class="when">Chapter 4 · Sep 2025 – Apr 2026 · 7 commits </p>
+    <h3>Faster rebuilds</h3>
+    <p class="clead">Rebuilding a large blog had become slow, so the project learned to rebuild only what changed.</p>
+    <ul class="did"><li>Added a build cache that remembers each post's content hash and skips unchanged posts</li><li>Added a watch mode that rebuilds when a post is saved</li><li>Fixed stale pages left behind when a post was deleted</li></ul>
+    <div class="why"><b>Why, in the commits' own words</b><ul><li>“A 600-post blog took 40 seconds to build for a one-word change.” <span class="src">— commit <code>af6d1e3</code></span></li></ul></div>
+    <p class="shape">🧩 <b>Shape afterwards:</b> A cache sits beside the pipeline; the write stage now checks it before writing.</p>
+    <div class="stack" role="img" aria-label="Breakdown by kind"><span class="seg" style="width:28.57%;background:var(--s1)" data-tip="Fixes: 2"></span><span class="seg" style="width:28.57%;background:var(--s2)" data-tip="Features: 2"></span><span class="seg" style="width:14.29%;background:var(--s3)" data-tip="Tidying: 1"></span><span class="seg" style="width:14.29%;background:var(--s5)" data-tip="Tests: 1"></span><span class="seg" style="width:14.29%;background:var(--s6)" data-tip="Upkeep: 1"></span></div><div class="minis"><span class="mini"><i style="background:var(--s1)"></i>Fixes 2</span> <span class="mini"><i style="background:var(--s2)"></i>Features 2</span> <span class="mini"><i style="background:var(--s3)"></i>Tidying 1</span> <span class="mini"><i style="background:var(--s5)"></i>Tests 1</span> <span class="mini"><i style="background:var(--s6)"></i>Upkeep 1</span></div>
+    <details><summary>Commit list (7)</summary><ol class="log"><li><time>2025-09-06 20:22</time> <code>af6d1e3</code> <span class="k" style="--c:var(--s2)">Features</span> feat: skip posts whose content has not changed</li>
+<li><time>2025-09-20 10:48</time> <code>ef1dcea</code> <span class="k" style="--c:var(--s5)">Tests</span> test: cover cache hits and misses</li>
+<li><time>2025-11-08 14:16</time> <code>205393d</code> <span class="k" style="--c:var(--s2)">Features</span> feat: rebuild when a post is saved (watch mode)</li>
+<li><time>2025-12-13 19:34</time> <code>a18d813</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: remove pages of deleted posts</li>
+<li><time>2026-01-24 11:09</time> <code>e83b85f</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: invalidate the cache when the theme changes</li>
+<li><time>2026-03-07 16:40</time> <code>a350581</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: keep cache files out of the output folder</li>
+<li><time>2026-04-18 09:25</time> <code>023dd0e</code> <span class="k" style="--c:var(--s6)">Upkeep</span> chore: update dependencies</li></ol></details>
+  </div>
+</article>
+<article class="chap">
+  <div class="marker"><span>🏷️</span></div>
+  <div class="cbody">
+    <p class="when">Chapter 5 · May 2026 – Sep 2026 · 10 commits <span class="rel">🏷️ 0.4.0 · 2026-09-13</span></p>
+    <h3>Tags and publishing</h3>
+    <p class="clead">Posts got tags with their own pages, and the output was made ready to upload as-is.</p>
+    <ul class="did"><li>Added tags to posts and a page listing the posts for each tag</li><li>Compressed the generated site so it can be uploaded without further steps</li><li>Dropped the converter for the 0.1 post format, then released 0.4.0</li></ul>
+    <div class="why"><b>Why, in the commits' own words</b><ul><li>“The old format had not been used by any sample site since 0.2.” <span class="src">— commit <code>cd42275</code></span></li></ul></div>
+    <p class="shape">🧩 <b>Shape afterwards:</b> Tag pages are a new output of the render stage; nothing else changed shape.</p>
+    <div class="stack" role="img" aria-label="Breakdown by kind"><span class="seg" style="width:10.00%;background:var(--s1)" data-tip="Fixes: 1"></span><span class="seg" style="width:20.00%;background:var(--s2)" data-tip="Features: 2"></span><span class="seg" style="width:30.00%;background:var(--s3)" data-tip="Tidying: 3"></span><span class="seg" style="width:10.00%;background:var(--s5)" data-tip="Tests: 1"></span><span class="seg" style="width:20.00%;background:var(--s6)" data-tip="Upkeep: 2"></span><span class="seg" style="width:10.00%;background:var(--s7)" data-tip="Merges: 1"></span></div><div class="minis"><span class="mini"><i style="background:var(--s1)"></i>Fixes 1</span> <span class="mini"><i style="background:var(--s2)"></i>Features 2</span> <span class="mini"><i style="background:var(--s3)"></i>Tidying 3</span> <span class="mini"><i style="background:var(--s5)"></i>Tests 1</span> <span class="mini"><i style="background:var(--s6)"></i>Upkeep 2</span> <span class="mini"><i style="background:var(--s7)"></i>Merges 1</span></div>
+    <details><summary>Commit list (10)</summary><ol class="log"><li><time>2026-05-16 10:20</time> <code>aa3f73e</code> <span class="k" style="--c:var(--s2)">Features</span> feat: tag posts</li>
+<li><time>2026-06-06 15:08</time> <code>a0190d7</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: load settings in one place</li>
+<li><time>2026-07-11 21:25</time> <code>cd42275</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: drop the converter for the old post format</li>
+<li><time>2026-08-22 23:03</time> <code>7b9af33</code> <span class="k" style="--c:var(--s3)">Tidying</span> refactor: split page generation by page kind</li>
+<li><time>2026-08-30 22:18</time> <code>25ced95</code> <span class="k" style="--c:var(--s2)">Features</span> feat: generate a page per tag</li>
+<li><time>2026-09-13 09:10</time> <code>6229084</code> <span class="k" style="--c:var(--s5)">Tests</span> test: cover tag page generation</li>
+<li><time>2026-09-13 10:52</time> <code>a5d316d</code> <span class="k" style="--c:var(--s6)">Upkeep</span> build: compress the generated site for release</li>
+<li><time>2026-09-13 15:45</time> <code>1873c03</code> <span class="k" style="--c:var(--s7)">Merges</span> Merge pull request #7 from example/feat/tags</li>
+<li><time>2026-09-13 20:01</time> <code>572bde3</code> <span class="k" style="--c:var(--s1)">Fixes</span> fix: keep URLs valid for non-ASCII titles</li>
+<li><time>2026-09-13 20:43</time> <code>646f9ce</code> <span class="k" style="--c:var(--s6)">Upkeep</span> chore(release): publish 0.4.0</li></ol></details>
+  </div>
+</article>
+</div>
+
+<section class="how">
+  <h2>🔍 How this was made</h2>
+  <ul>
+    <li>Repository: tiny-blog, branch <code>main</code>, entire history (2024-03-02 to 2026-09-13, times in JST).</li>
+    <li>Commits: <code>git log main</code> — 47 commits, every one listed in its chapter. Work on unmerged branches is not included.</li>
+    <li>Releases: the tags reachable from <code>main</code>, dated by the commit each tag points to.</li>
+    <li>Chapters were split at releases, and chapter 4 where the work turned to build speed; reasons come from commit messages only. The diagram reflects the files at the last commit.</li>
+  </ul>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', ev => {
+  const t = ev.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip;
+  tip.style.left = Math.min(ev.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = (ev.clientY + 14) + 'px';
+  tip.style.opacity = 1;
+});
+</script>
+</body>
+</html>

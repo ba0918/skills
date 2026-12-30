@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year in Review — Devlog</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b0e18;--line:#272c40;--muted:#abb2ca;--mint:#65f1cd;--violet:#b197ff;--gold:#ffb58e;--blue:#73beff;color-scheme:dark;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:#f5f6ff;font:16px/1.9 Arial,"Hiragino Sans","Yu Gothic",sans-serif}
+.wrap{width:min(88%,1120px);margin:auto}
+header{position:sticky;top:0;z-index:3;background:#0b0e18f5;border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,button,.row,.label,footer{display:flex;align-items:center}
+header .wrap{height:66px;gap:36px}
+a{color:inherit;text-decoration:none}
+.brand{font:bold 21px Arial;gap:11px;letter-spacing:-.8px}
+.brand svg{width:30px;color:var(--mint)}
+nav{margin-left:auto;gap:32px;font-size:13px;color:var(--muted)}
+nav a:hover,nav a[aria-current],summary:hover,footer a:hover{color:var(--mint)}
+button{cursor:pointer;background:transparent;border:1px solid #3b4056;border-radius:7px;color:inherit;padding:8px 13px;gap:8px;font-size:13px}
+button:hover{background:#242b40}
+svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#menu{display:none}
+.cover{isolation:isolate;position:relative;background:#111831}
+canvas,.cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.cover:after{content:"";background:linear-gradient(90deg,#090d1cf5,#0b1023bb 32%,transparent 68%),linear-gradient(0deg,var(--bg),transparent 15%)}
+.cover .wrap{padding:clamp(46px,5vw,84px) 0 55px}
+.mono,small,time,.legend{font:12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:1.2px}
+.mono,time{color:var(--mint)}
+.kicker{display:flex;gap:12px;align-items:center;font-weight:bold;letter-spacing:2px}
+.kicker:before{content:"";width:28px;height:2px;background:currentColor}
+h1{font:bold clamp(48px,6vw,92px)/1 Arial;letter-spacing:-.065em;margin:19px 0 21px}
+h1 span{display:block;font-size:1.5em;line-height:.94;color:var(--mint);letter-spacing:-.075em}
+.cover p{font-size:clamp(16px,1.5vw,22px);font-weight:bold;letter-spacing:.04em;margin:0 0 17px}
+small,.legend,.label,footer{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0 38px;border-bottom:1px solid var(--line)}
+.stat{padding:0 12%;border-left:1px solid var(--line);color:var(--c)}
+.stat:first-child{padding-left:0;border:0}.stat:last-child{padding-right:0}
+.label{gap:9px;font-size:14px}
+.label svg{color:var(--c)}
+.row{justify-content:space-between;gap:12px}
+.stat b{font:bold clamp(34px,3.4vw,52px)/1.25 Arial;letter-spacing:-.05em;color:white}
+.spark{width:40%;max-width:106px}
+section{padding:54px 0 62px;border-bottom:1px solid var(--line)}
+h2,h3{line-height:1.45;letter-spacing:.015em;margin:7px 0 25px}
+h2{font-size:clamp(25px,2.5vw,36px)}h3{font-size:21px;margin-bottom:10px}
+p{margin:0;color:#c7cde0}
+.legend{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.legend i,#days i{background:var(--c);border-radius:3px}
+.legend i{width:12px;height:12px}
+#days{display:grid;grid-template-columns:repeat(53,1fr);grid-template-rows:auto repeat(7,1fr);gap:4px}
+#days i{aspect-ratio:1;cursor:crosshair}
+#days i:hover{outline:2px solid white}
+#days small{font-size:11px;letter-spacing:0;padding-bottom:4px;white-space:nowrap}
+.caption{font-size:14px;padding-top:18px}
+.split{display:grid;grid-template-columns:1fr 1.45fr;gap:7%;align-items:center;margin-top:48px}
+.bars{display:flex;gap:3%;height:190px;align-items:end;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 25%);margin-bottom:30px}
+.bars div{flex:1;background:var(--violet);border-radius:4px 4px 0 0;position:relative}
+.bars small{position:absolute;top:100%;width:100%;text-align:center;margin-top:6px;letter-spacing:0}
+.bars div:hover{background:white}
+.story{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 6%}
+article{border-top:2px solid var(--c);padding-top:18px}
+time{color:var(--c)}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;display:flex;align-items:center;gap:14px;font:bold 23px Arial}
+summary:before{content:"+";color:var(--mint);font:22px monospace}
+details[open] summary:before{content:"−"}
+summary small{margin-left:auto;letter-spacing:0}
+details p{max-width:780px;margin:20px 0}
+aside{background:#15192a;border-left:3px solid var(--violet);padding:20px 25px;color:#dddff4}
+aside strong{color:var(--violet);display:block;margin-bottom:5px}
+.flow{display:flex;align-items:center;gap:14px;color:var(--muted);margin:24px 0}
+.flow b{flex:1;text-align:center;padding:13px 4px;background:#182039;color:#d7e4ff;border-radius:5px}
+#closing{max-width:780px;margin:auto;border:0}
+#closing p{margin-top:22px;line-height:2.1}
+footer{justify-content:space-between;border-top:1px solid var(--line);padding:25px 0 40px;font-size:13px}
+#tip{position:fixed;pointer-events:none;z-index:5;background:white;color:#111426;padding:5px 10px;font:13px/1.7 monospace;border-radius:5px}
+.switch{display:flex;gap:6px;margin-bottom:24px}
+.switch [aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#113032}
+.language{display:grid;grid-template-columns:1fr 1.15fr 1.6fr;gap:5%;align-items:center}
+.ring{width:100%;max-width:240px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;justify-self:center}
+.ring div{background:var(--bg);width:78%;height:78%;border-radius:50%;display:grid;place-content:center;text-align:center}
+.ring b{font:bold clamp(23px,2.4vw,34px) Arial;letter-spacing:-1px}
+#key .row{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+#key span:before{content:"";display:inline-block;background:var(--c);width:9px;height:9px;border-radius:50%;margin-right:9px}
+#quarters{margin-top:24px}
+.strip{display:flex;gap:3px;align-items:center;margin:10px 0}
+.strip small{min-width:36px}
+.strip i{height:21px;border-radius:2px}
+details h3{margin:30px 0 6px}
+details p{margin:12px 0 20px}
+.sample{padding:20px;background:#101627;margin:22px 0;border-radius:8px}
+.sample .row{flex-wrap:wrap}
+.sample .row+.row{margin-top:12px}
+.sample code{color:var(--mint);font-size:14px}
+.sample em{color:var(--gold);font-style:normal}
+.sample small{letter-spacing:0}
+.trace{display:flex;gap:5px}
+.trace i{width:17px;height:17px;border-radius:4px;background:var(--mint)}
+.trace i.fail{background:var(--gold)}
+#closing h3{margin-top:36px}
+#closing blockquote{margin:38px 0;color:var(--mint);font-size:clamp(21px,2.2vw,29px);font-weight:bold;border-block:1px solid var(--line);padding:26px 0}
+@media(max-width:850px){
+.language{grid-template-columns:1fr 1.2fr;gap:20px}.language>div:last-child{grid-column:1/-1}
+header .wrap{gap:15px;height:58px}nav{gap:16px}nav:not(.open){display:none}
+nav.open{position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:18px 6%;flex-wrap:wrap}
+#menu{display:flex;margin-left:auto}.stat{padding:0 7%}#days{gap:2px}#days i{border-radius:1px}
+}
+@media(max-width:650px){
+.cover .wrap{padding:34px 0 185px}.cover:after{background:linear-gradient(#080f22af,transparent 70%,var(--bg))}
+.cover p{font-size:15px;max-width:17em;margin-bottom:7px;text-wrap:balance}h1{font-size:11vw;margin:16px 0}.mono,small{font-size:10px}
+.cover small{letter-spacing:0;background:#101428a6;padding:4px 6px}
+.stats{grid-template-columns:1fr 1fr;row-gap:22px;padding:24px 0}.stat:nth-child(odd){border:0;padding-left:0}
+.stat:nth-child(even){padding-right:0;padding-left:14%}.label{font-size:12px}.spark{width:34%}
+.split,.story{grid-template-columns:1fr;gap:30px}.split{margin-top:28px}.bars{height:140px}
+section{padding:34px 0}.legend{margin-bottom:15px}.legend i{width:8px;height:8px}
+#days small{font-size:9px}#days small:nth-of-type(even){visibility:hidden}#days{gap:1px}
+summary{font-size:18px;gap:6px}summary small{font-size:10px}.flow{gap:4px;font-size:12px}
+body{font-size:15px}footer{font-size:11px}
+}
+@media print{header,#tip{display:none}*{print-color-adjust:exact}section{break-before:page}article,details,.split{break-inside:avoid}}
+body{overflow-wrap:anywhere}
+nav{gap:16px}
+header .wrap{gap:18px}
+#days{grid-template-columns:repeat(var(--weeks),1fr)}
+.relations{display:grid;grid-template-columns:minmax(0,1fr) 20% minmax(0,1fr);margin:24px 0;background:#121928;border-radius:12px;padding:18px}
+.relations div{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.relations button{display:block;min-height:44px;background:#192237}
+.relations button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.relations svg{width:100%;height:100%;align-self:stretch;min-height:90px}
+.dim{opacity:.35}
+.sources{font:13px/1.7 monospace;color:var(--muted);margin:15px 0 24px}
+.hist{display:flex;height:36px;gap:3px;width:42%;align-items:end}
+.hist i{flex:1;background:var(--mint)}
+.project{padding:12px 0;border-top:1px solid var(--line)}
+.project b{max-width:50%}
+.project small,summary small{flex-shrink:0}
+.chapter{margin:34px 0;display:grid;grid-template-columns:28% 1fr;gap:6%}
+.chapter p+p,.story p+p{margin-top:18px}
+@media(max-width:960px){nav{gap:9px;font-size:12px}}
+@media(max-width:760px){.chapter{display:block}.relations{padding:8px}.relations button{padding:6px}.label{font-size:11px}summary{flex-wrap:wrap}.flow{flex-wrap:wrap}}
+@media print{details{break-inside:auto}.relations,.project,aside{break-inside:avoid}.dim{opacity:1}}
+</style>
+<header><div class="wrap">
+<a href="#top" class="brand"><svg viewBox="0 0 13 11" aria-hidden="true"><path style="fill:currentColor;stroke:none" fill-rule="evenodd" d="M2 0h1v1H2zM10 0h1v1h-1zM3 1h1v1H3zM9 1h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1zM3 5v1h2V5zM8 5v1h2V5zM3 9v2H1v-1h1V9zM10 9h1v1h1v1h-2z"/></svg>Devlog</a>
+<button id="menu" aria-expanded="false">Menu</button><nav></nav><button onclick="print()">Print</button>
+</div></header>
+<main id="top">
+<div class="cover"><canvas aria-hidden="true"></canvas><div class="wrap">
+<div class="mono kicker">DEVELOPER ANNUAL REPORT</div>
+<h1><span></span>Year in Review</h1><p></p><small></small></div></div>
+<div class="wrap" id="body"><div class="stats"></div></div></main>
+<div id="tip" hidden></div>
+<script>
+const $=s=>document.querySelector(s)
+function random(seed){return ()=> (seed=seed*16807%2147483647)/2147483647}
+function landscape(){
+ const canvas=$('canvas'),ctx=canvas.getContext('2d'),r=random(112)
+ const H=180,W=Math.round(H*canvas.clientWidth/canvas.clientHeight)
+ canvas.width=W;canvas.height=H
+ const x0=Math.floor(W*.746),h=W<290?119:88
+ function rect(x,y,w,d,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,d)}
+ const sky=ctx.createLinearGradient(0,0,0,143)
+ ;['#0b1029','#23255b','#574691','#c370aa','#ffad88'].forEach((c,i)=>sky.addColorStop(i/4,c))
+ rect(0,0,W,H,sky)
+ for(let i=0;i<W*.75;i++){
+  let x=r()*W,y=r()*94
+  rect(x,y,1,1,`rgba(255,247,229,${r()})`)
+  if(i%37===0){rect(x-1,y,3,1,'#eee0ff');rect(x,y-1,1,3,'#eee0ff')}
+ }
+ for(const [x,y] of [[.61,34],[.92,19]])for(let i=0;i<21;i++)rect(W*x+i,y-i*.55,2,1,`rgba(190,252,255,${1-i/21})`)
+ for(let i=0;i<54;i++){
+  const x=r()*W,y=58+r()*68
+  for(let j=0;j<6;j++)rect(x+r()*28,y-r()*5,5+Math.floor(r()*27),1+Math.floor(r()*2),'#ffb3cb32')
+ }
+ for(let y=-20;y<=20;y++){
+  const a=Math.round(Math.sqrt(400-y*y))
+  if(y<6||y%4)rect(x0-a,h+y,2*a+1,1,y<1?'#ffedb7':'#ffd092')
+ }
+ function pine(x,y,size,c){
+  rect(x,y-size,1,size,c)
+  for(let j=3;j<size;j++){
+   let a=Math.floor(j*(.13+r()*.11)*(1-(j%5)*.07))
+   rect(x-a,y-size+j,2*a+1,1,c)
+  }
+ }
+ for(let layer=0;layer<4;layer++){
+  let noise=0
+  for(let x=0;x<W;x++){
+   noise=noise*.93+r()*2-1
+   let distance=Math.abs(x-x0)
+   let y=129+layer*4-Math.min(1,distance/72)*(47-layer*10+14*Math.sin(x*.067+layer*3)+7*Math.sin(x*.17+layer))+noise
+   const c=['#805293','#523e83','#302c62','#191e44'][layer]
+   rect(x,y,1,145-Math.floor(y),c)
+   if(layer>1&&r()<.35)pine(x,Math.floor(y+2),Math.floor(r()*9)+3,c)
+  }
+ }
+ const lake=ctx.createLinearGradient(0,145,0,H)
+ lake.addColorStop(0,'#ae76b2');lake.addColorStop(1,'#242758')
+ rect(0,145,W,35,lake)
+ for(let i=0;i<W*2;i++)rect(r()*W,145+r()*35,Math.ceil(r()*10),1,'#27265866')
+ for(let i=0;i<104;i++)rect(x0+(r()-.5)*r()*64-3,145+r()*30,Math.ceil(r()*9),1,'#ffbd95bb')
+ for(let x=0;x<W;x++){
+  const y=169-23*Math.cos(x/W*10-4)+r()*2
+  rect(x,y,1,60,'#0d1227')
+  if(r()<.27)pine(x,y+4,Math.floor(r()*24)+6,'#0d1227')
+ }
+ for(const [x,s] of [[.956,66],[.985,91],[.902,45],[.54,45],[.49,69],[.46,56]])pine(x*W,162,s,'#0b1022')
+}
+new ResizeObserver(landscape).observe($('canvas'))
+const [facts,notes]=/*YEARBOOK*/
+const {year,days,repos,quarters}=facts
+const entries=Object.entries(repos)
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const fmt=n=>n.toLocaleString('en-US')
+const months=Array.from({length:12},(_,m)=>Array.from(
+ {length:new Date(Date.UTC(year,m+1,0)).getUTCDate()},
+ (_,d)=>days[new Date(Date.UTC(year,m,d+1)).toISOString().slice(0,10)]||0))
+const cumulative=months.map((_,i)=>entries.filter(([,r])=>r.months.slice(0,i+1).some(Boolean)).length)
+function node(parent,tag,text,cls){
+ const el=document.createElement(tag)
+ if(text!==undefined)el.textContent=text
+ if(cls)el.className=cls
+ parent.append(el)
+ return el
+}
+function section(id,title){
+ const el=node($('#body'),'section')
+ el.id=id
+ node($('nav'),'a',title).href='#'+id
+ node(el,'div',String($('nav').children.length).padStart(2,'0')+' / '+title.toUpperCase(),'mono')
+ node(el,'h2',notes.headings?.[id]||title)
+ return el
+}
+function text(parent,article){
+ for(const paragraph of article.paragraphs)node(parent,'p',paragraph)
+ if(article.flow?.length){
+  const flow=node(parent,'div',undefined,'flow')
+  article.flow.forEach((part,i)=>{
+   if(i)node(flow,'span','→')
+   node(flow,'b',part)
+  })
+ }
+ if(article.review){
+  const aside=node(parent,'aside')
+  node(aside,'strong','LLM Review')
+  node(aside,'span',article.review)
+ }
+ if(article.sources)node(parent,'div',article.sources,'sources')
+}
+document.documentElement.lang=notes.lang||'en'
+document.title=year+' Year in Review'
+$('h1 span').textContent=year
+$('.cover p').textContent=notes.title
+$('.cover small').textContent=`${year} / LOCAL GIT · ${facts.zone}`
+const counts=months.map(sum),active=months.map(m=>m.filter(Boolean).length)
+const stats=[
+ ['Commits',counts,'mint','M2 12h5m10 0h5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0'],
+ ['Active days',active,'violet','M3 5h18v16H3zM3 10h18M8 3v4m8-4v4'],
+ ['Repositories',cumulative,'blue','M5 19V5q0-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7v5'],
+ ['Daily peak',months.map(m=>Math.max(...m)),'gold','M3 3h9l10 10-9 9L3 12zM9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0']]
+stats.forEach(([name,a,color,path],i)=>{
+ const points=a.map((v,j)=>`${j*9},${34-v/Math.max(...a)*30}`).join(' ')
+ $('.stats').insertAdjacentHTML('beforeend',`<div class="stat" style="--c:var(--${color})"><div class="label"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</div><div class="row"><b>${(i===2?a.at(-1):i===3?Math.max(...a):sum(a)).toLocaleString('en-US')}</b><svg class="spark" viewBox="0 0 100 38" aria-hidden="true"><polygon points="0,38 ${points} 99,38" fill="currentColor" opacity=".12" stroke="none"/><polyline points="${points}"/></svg></div></div>`)
+})
+function activity(){
+ const area=section('activity','Activity')
+ const legend=node(area,'div','0 ','legend')
+ const peak=Math.max(...months.flat())
+ const colors=['#22283c','#1c5157','#20877c','#36bda0','#71f4ce']
+ for(const color of colors)node(legend,'i').style.setProperty('--c',color)
+ node(legend,'span',fmt(peak))
+ const grid=node(area,'div')
+ grid.id='days'
+ let day=(new Date(Date.UTC(year,0,1)).getUTCDay()+6)%7
+ grid.style.setProperty('--weeks',Math.ceil((day+months.flat().length)/7))
+ const split=node(area,'div',undefined,'split')
+ node(split,'p',notes.activity)
+ const bars=node(split,'div',undefined,'bars')
+ months.forEach((values,m)=>{
+  const label=new Date(Date.UTC(year,m,1)).toLocaleString('en',{month:'short',timeZone:'UTC'})
+  node(grid,'small',label).style.gridArea=`1/${1+Math.floor(day/7)}/2/span 3`
+  values.forEach((v,d)=>{
+   const cell=node(grid,'i')
+   cell.dataset.info=`${label} ${d+1} · ${fmt(v)} commits`
+   cell.style.setProperty('--c',colors[Math.ceil(4*Math.sqrt(v/peak))])
+   cell.style.gridArea=`${2+day%7}/${1+Math.floor(day/7)}`
+   day++
+  })
+  const bar=node(bars,'div')
+  bar.dataset.info=`${label} · ${fmt(counts[m])} commits`
+  bar.style.height=counts[m]/Math.max(...counts)*100+'%'
+  if(counts[m]===Math.max(...counts))bar.style.background='var(--mint)'
+  node(bar,'small',m+1)
+ })
+}
+function languages(){
+ const area=section('languages','Languages')
+ const names=[...new Set([...quarters,facts.bytes].flatMap(Object.keys))]
+ const total=(name)=>sum(quarters.map(q=>q[name]||0))
+ const top=names.sort((a,b)=>total(b)-total(a)||(facts.bytes[b]||0)-(facts.bytes[a]||0)).slice(0,5)
+ const labels=[...top,'Other']
+ function group(row){
+  const values=top.map(n=>row[n]||0)
+  return [...values,sum(Object.values(row))-sum(values)]
+ }
+ const palette=['#ffb58e','#73beff','#65f1cd','#b197ff','#f1db82','#828ba8']
+ const series=quarters.map(group)
+ const added=labels.map((_,i)=>sum(series.map(q=>q[i])))
+ const switcher=node(area,'div',undefined,'switch')
+ const panel=node(area,'div',undefined,'language')
+ const ring=node(panel,'div',undefined,'ring')
+ const key=node(panel,'div')
+ key.id='key'
+ node(panel,'p',notes.languages)
+ function show(index){
+  const values=index?group(facts.bytes):added
+  const value=sum(values)
+  ring.replaceChildren()
+  key.replaceChildren()
+  const center=node(ring,'div')
+  node(center,'b',value?fmt(value):'—').style.fontSize='clamp(15px,2vw,30px)'
+  node(center,'small',index?'bytes':'lines')
+  let angle=0
+  const stops=values.map((v,i)=>{
+   const start=angle
+   angle+=v/(value||1)*360
+   const row=node(key,'div',undefined,'row')
+   row.style.setProperty('--c',palette[i])
+   row.dataset.info=fmt(v)+(index?' B':' lines')
+   node(row,'span',labels[i])
+   node(row,'b',value?(100*v/value).toFixed(1)+'%':'—')
+   return `${palette[i]} ${start}deg ${angle}deg`
+  })
+  ring.style.background=value?`conic-gradient(${stops})`:'var(--line)'
+  Array.from(switcher.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ }
+ node(switcher,'button','Lines added').onclick=()=>show(0)
+ node(switcher,'button','Current HEAD').onclick=()=>show(1)
+ show(sum(added)?0:1)
+ node(area,'h3','Lines added by quarter')
+ series.forEach((row,j)=>{
+  const strip=node(area,'div',undefined,'strip')
+  node(strip,'small','Q'+(j+1))
+  row.forEach((v,i)=>{
+   if(!v)return
+   const bar=node(strip,'i')
+   bar.style.flex=v
+   bar.style.background=palette[i]
+   bar.dataset.info=labels[i]+' · '+fmt(v)
+  })
+  node(strip,'small',fmt(sum(row)))
+  node(strip,'span').style.flex=Math.max(...series.map(sum))-sum(row)
+ })
+}
+function relationships(area){
+ const links=notes.links
+ const reset=node(area,'button','Show all connections')
+ const graph=node(area,'div',undefined,'relations')
+ const left=node(graph,'div')
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ graph.append(svg)
+ const right=node(graph,'div')
+ const list=node(area,'div')
+ const buttons=[]
+ for(const [column,side] of [[left,0],[right,1]]){
+  const names=[...new Set(links.map(edge=>edge[side]))]
+  buttons.push(new Map(names.map(name=>{
+   const b=node(column,'button',name)
+   b.onclick=()=>select(b.getAttribute('aria-pressed')==='true'?null:name)
+   return [name,b]
+  })))
+ }
+ const rows=links.map(([from,to,kind,why,source])=>{
+  const line=document.createElementNS(svg.namespaceURI,'path')
+  line.style.stroke=kind==='run'?'var(--mint)':'var(--violet)'
+  if(kind==='config')line.style.strokeDasharray='5 5'
+  svg.append(line)
+  const row=node(list,'div')
+  node(row,'b',`${from} → ${to} · ${kind==='run'?'Execution':'Configuration'}`).style.color=line.style.stroke
+  node(row,'p',why)
+  node(row,'div',source,'sources')
+  return {from,to,line,row}
+ })
+ function select(name){
+  const active=new Set()
+  for(const {from,to,line,row} of rows){
+   const hide=name!==null&&name!==from&&name!==to
+   row.hidden=hide
+   line.classList.toggle('dim',hide)
+   if(!hide){active.add(from);active.add(to)}
+  }
+  for(const column of buttons)for(const [id,b] of column){
+   b.setAttribute('aria-pressed',id===name)
+   b.classList.toggle('dim',!active.has(id))
+  }
+ }
+ function draw(){
+  const box=svg.getBoundingClientRect()
+  function y(b){const rect=b.getBoundingClientRect();return rect.top+rect.height/2-box.top}
+  for(const {from,to,line} of rows){
+   const a=y(buttons[0].get(from)),b=y(buttons[1].get(to)),w=box.width
+   line.setAttribute('d',`M0 ${a} C${w/2} ${a} ${w/2} ${b} ${w} ${b}`)
+  }
+ }
+ new ResizeObserver(draw).observe(graph)
+ reset.onclick=()=>select(null)
+ addEventListener('beforeprint',()=>{select(null);draw()})
+ select(null)
+}
+function stories(area,articles){
+ for(const article of articles){
+  const block=node(area,'div',undefined,'chapter')
+  node(block,'h3',article.title)
+  text(node(block,'div'),article)
+ }
+}
+function projects(){
+ const area=section('repos','Projects')
+ function timeline(parent,r){
+  const row=node(parent,'div',undefined,'row')
+  node(row,'small',r.first.slice(5)+' — '+r.last.slice(5))
+  const hist=node(row,'div',undefined,'hist')
+  r.months.forEach((v,i)=>{
+   const bar=node(hist,'i')
+   bar.style.height=Math.max(2,100*v/Math.max(...r.months))+'%'
+   bar.dataset.info=`${year}-${i+1} · ${fmt(v)} commits`
+  })
+ }
+ for(const [name,article] of Object.entries(notes.projects)){
+  const details=node(area,'details')
+  details.open=true
+  const summary=node(details,'summary',name)
+  node(summary,'small',fmt(sum(repos[name].months))+' commits')
+  node(details,'p',article.overview)
+  timeline(details,repos[name])
+  if(article.title)node(details,'h3',article.title)
+  text(details,article)
+ }
+ const all=node(area,'details')
+ node(all,'summary',`All repositories · ${entries.length}`)
+ for(const [name,r] of entries.sort((a,b)=>sum(b[1].months)-sum(a[1].months))){
+  const item=node(all,'div',undefined,'project')
+  const row=node(item,'div',undefined,'row')
+  node(row,'b',name)
+  node(row,'small',fmt(sum(r.months))+' commits')
+  timeline(item,r)
+  if(notes.briefs?.[name])node(item,'p',notes.briefs[name])
+ }
+}
+activity()
+languages()
+const historyGrid=node(section('history','Chronicle'),'div',undefined,'story')
+notes.chronicle.forEach((story,i)=>{
+ const article=node(historyGrid,'article')
+ article.style.setProperty('--c',`var(--${['mint','blue','gold','violet'][i%4]})`)
+ node(article,'time',story.period||year)
+ node(article,'h3',story.title)
+ text(article,story)
+})
+if(notes.links.length||notes.features.length){
+ const area=section('network','Connections')
+ if(notes.links.length)relationships(area)
+ stories(area,notes.features)
+}
+projects()
+const closing=section('closing','Reflection')
+stories(closing,notes.closing)
+node(closing,'p',notes.scope,'sources')
+node(node($('#body'),'footer'),'a','Devlog / Back to top ↑').href='#top'
+document.onpointermove=e=>{
+ const t=$('#tip'),info=e.target.closest('[data-info]')?.dataset.info
+ t.hidden=!info
+ if(info){t.textContent=info;t.style.left=Math.max(0,Math.min(innerWidth-t.offsetWidth-6,e.clientX+10))+'px';t.style.top=e.clientY-42+'px'}
+}
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('nav').onclick=()=>{if($('nav').classList.contains('open'))$('#menu').click()}
+function current(){
+ const links=[...document.querySelectorAll('nav a')]
+ const selected=innerHeight+scrollY>=document.body.scrollHeight-2?links.at(-1):links.filter(a=>$(a.hash).getBoundingClientRect().top<120).at(-1)
+ links.forEach(a=>a.toggleAttribute('aria-current',a===selected))
+}
+onscroll=current;current()
+let opened=[]
+onbeforeprint=()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)}
+onafterprint=()=>opened.forEach(d=>d.open=false)
+</script>
+</html>

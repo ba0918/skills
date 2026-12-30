@@ -24,13 +24,16 @@ Write records in this fixed order so the user can read, edit, and prepare them b
 2. Experience line: one of new to it, able to read it, or writing it regularly.
 3. Level 2 heading for what to do next: a bullet list, replaced with current intentions on
    each disable.
-4. Level 2 heading for concepts: one level 3 heading per concept, each with four bullet lines
+4. Level 2 heading for concepts: one level 3 heading per concept, each with four core lines
    in this order:
    - State: understood or stuck.
    - Last checked date: for a stuck concept, the date it was recorded as stuck.
    - Next review date: blank while stuck.
    - Source: a URL or document title and section, with verified or unverified status.
      Its contents may be empty when no source is available yet.
+   - Optionally append Demonstrated, Latest support and Misconception in that order
+     when evidence is available. Omit unknown fields. Existing four-line entries remain
+     valid. Leave untouched entries alone and preserve the user's own notes.
 5. Level 2 heading for session summaries: append a dated bullet, one line per session per
    file. When returning to a file in the same session, rewrite that session's line rather
    than adding another.
@@ -57,6 +60,28 @@ Experience: able to read it
 ## Session summaries
 - 2026-09-11: Understood how to read borrow checker errors; got stuck on lifetimes
 ```
+
+## Evidence of learning
+
+Use the optional fields at existing milestones only. Keep the same privacy limits as
+the core fields. Use brief descriptions without code, quotes or project details.
+
+- Demonstrated: retain each distinct skill actually observed for this concept.
+  Explanation means correct reasoning in the user's own words. Reproduction means
+  independently solving a similar problem. Transfer means independently applying it
+  when a relevant constraint changes. Evaluation means correctly judging another
+  implementation and justifying the judgment. Record these separately. A good review
+  does not prove the user can implement the idea. Never infer skills from old dates.
+- Latest support: describe the strongest help used on this concept in the latest
+  observed attempt (none, location, concept, approach, or solution). Record an API
+  lookup separately if useful. A lookup alone need not disqualify independent reasoning
+  unless recall of that API was the task. A solution followed by a correct explanation
+  demonstrates explanation only. Keep prior achievements when later help is needed.
+- Misconception: summarize only a mistaken rule the user actually expressed. Include
+  their corrected understanding once demonstrated. A typo, question, or failed build
+  alone is insufficient. Respect corrections and remove inaccurate attributions.
+
+These observations do not change the criteria for understood, stuck or review dates.
 
 ## Reading existing records
 
@@ -161,6 +186,15 @@ oldest due date first. Do not offer every due concept. Do not repeat opening che
 returning to the same record file in the same session, including changes between themes.
 The exception is a file that was only opened early and has not had its opening review checks
 yet; see step 3 of "Switching record files".
+
+Choose one task per selected concept. Prefer real work. If only an explanation or
+guided success is recorded, ask for independent reproduction. After success without
+help, vary one constraint and ask how it affects the result. Target a recorded misconception without
+revealing the correction first. For example, change whether a value can be copied and
+ask why a later use would succeed or fail. When a suitable change is already under
+review, a justified critique can serve as the explanation. Use the same concept and
+judge recall of that concept alone, even if the new setting introduces an unfamiliar API.
+Replace the usual prompt with this task rather than adding a second question.
 
 Ask the user to explain in their own words or write a small code snippet, never choose from
 multiple answers. Give a judgment of remembered, partly remembered, or forgotten, together

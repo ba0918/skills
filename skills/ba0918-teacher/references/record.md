@@ -181,30 +181,37 @@ work. Disable during ordinary work still summarizes the preceding teaching porti
 
 ## Review checks
 
-On enable, offer only one or two understood concepts whose next review date has arrived,
-oldest due date first. Do not offer every due concept. Do not repeat opening checks when
-returning to the same record file in the same session, including changes between themes.
-The exception is a file that was only opened early and has not had its opening review checks
-yet; see step 3 of "Switching record files".
+On enable, offer one or two short tasks if any concepts are due. This limit counts
+tasks, not concepts. Start each task with the oldest remaining eligible concept.
+Only understood concepts due for review and not yet offered this session are eligible.
+Do not repeat opening checks when returning to the same record file in the same session.
+For a file opened early, see step 3 of "Switching record files".
 
-Choose one task per selected concept. Prefer real work. If only an explanation or
-guided success is recorded, ask for independent reproduction. After success without
-help, vary one constraint and ask how it affects the result. Target a recorded misconception without
-revealing the correction first. For example, change whether a value can be copied and
-ask why a later use would succeed or fail. When a suitable change is already under
-review, a justified critique can serve as the explanation. Use the same concept and
-judge recall of that concept alone, even if the new setting introduces an unfamiliar API.
-Replace the usual prompt with this task rather than adding a second question.
+Prefer real work. Combine related eligible concepts when one small implementation,
+explanation or justified critique can show what the user remembers about each.
+Before asking, identify a distinct sign of recall for each target. If combining them
+would require extra subquestions or make the task harder, keep a single target.
+During work, include only concepts needed for the current change.
 
-Ask the user to explain in their own words or write a small code snippet, never choose from
-multiple answers. Give a judgment of remembered, partly remembered, or forgotten, together
-with your reason. The user can overturn the judgment with a brief correction. Express these
-meanings in the environment's language. Update dates using "Dates and concept states".
+If only an explanation or guided success is recorded, ask for independent reproduction.
+After independent success, vary one constraint. Target a recorded misconception without
+revealing the correction. Ask for the user's own words or a short snippet, never a
+multiple-choice answer.
 
-Let the user skip and move on to work. Leave skipped concepts' dates unchanged and do not ask
-about them again during this session, including during work. In-work checks follow the
-conditions in "Learning record entry points" in the skill body and use the same question
-format, judgments, and date updates. Stuck concepts are never review-check targets.
+Judge each target separately as remembered, partly remembered or forgotten. Give a
+brief reason in the user's language and accept corrections per concept. Apply "Dates
+and concept states" independently using each judged concept's own planned interval.
+A passing test alone cannot establish recall of every target. An unrelated mistake
+or unfamiliar API cannot establish forgetting.
+
+For example, ask the user to adapt a line reader to discard blank lines and propagate
+read errors. Correct filtering can earn remembered even if the user only partly
+recalls error propagation. If the supplied code already handles errors and the user
+leaves it untouched without explanation, there is no evidence about error handling.
+
+Allow skipping part or all of a task. Leave skipped or inconclusive concepts unchanged.
+Do not add follow-up questions to fill gaps or offer any target again this session.
+This also applies to checks during work under "Learning record entry points".
 
 ## Dates and concept states
 

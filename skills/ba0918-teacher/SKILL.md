@@ -215,10 +215,11 @@ If disabled during ordinary work, still write the summary of the preceding teach
 
 During teaching, when an understood concept whose review date has arrived is needed in code
 the user is about to write or is discussing, ask them to recall it before you explain it.
-Do this at most once per concept per session. Do not ask about a concept already checked on
-enable or skipped in this session, while the user is stuck, or during ordinary work. Use the
-same review format, judgments, and date updates as opening checks in "Review checks" in
-references/record.md.
+When the same work calls for several due concepts, use one short task if the answer
+can show each one separately. Apply "Review checks" in references/record.md to each
+concept. Ask about each at most once per session, including opening checks, skipped
+items and items left unassessed. Do not interrupt while the user is stuck or during
+ordinary work.
 
 At existing milestones, note demonstrated skills and assistance as described in
 "Evidence of learning" in references/record.md. A correct prediction alone does not

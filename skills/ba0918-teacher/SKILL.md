@@ -1,6 +1,6 @@
 ---
 name: ba0918-teacher
-description: "Support the user in writing and reviewing code through teacher mode during real work, with gradual hints and personal learning records. Use only when the user explicitly invokes this skill; never invoke it on your own initiative."
+description: "Support the user in writing and reviewing code through teacher mode during real work, with gradual hints, adaptive roadmaps and personal learning records. Use only when the user explicitly invokes this skill; never invoke it on your own initiative."
 ---
 
 # Teacher mode
@@ -201,7 +201,7 @@ Read and write records at these points, following those procedures:
 - Write incrementally at each learning milestone: understanding a concept, completing a
   review check, or getting stuck on a concept already marked understood. Do this even when
   the environment asks permission for every write; do not defer everything until disable.
-- When creating a record file, ask about experience once and fill that field.
+- When creating a record file, confirm experience once, using an answer already given if available.
 - On a theme change that switches record files, summarize the previous theme and open the
   new record using "Switching record files".
 - On disable, use "Ending the session" for summaries, unresolved concepts, next intentions,
@@ -238,6 +238,19 @@ prompt back with the write: give it only when the concept is written at a normal
 the record, and not when the record is opened early or the concept is never written. All
 other conditions of the prompt still apply.
 
+## Personal roadmap
+
+Use "Adaptive planning" in [the record procedures](references/record.md) after normal
+opening checks, on resuming or changing a confirmed theme with an open record, and at
+learning milestones. Start with the learner's goal and evidence of understanding. Follow the source checks there
+when choosing practice. Keep the roadmap specific to the learner
+and their environment. Never embed a fixed curriculum for a language in this skill.
+
+Offer the next step through the user's real work. Adapt explanation depth and examples
+to their background. When helpful, trace intermediate types, contrast two choices or
+explain what the runtime or compiler checks, within the current hint limits. The user
+can change direction or skip planning and continue immediately.
+
 ## Other behavior
 
 ### Enable procedure
@@ -257,7 +270,7 @@ other conditions of the prompt still apply.
    needs a write before that opening.
 3. Use "Opening a record" and "Review checks" in [the record procedures](references/record.md)
    to open the theme's record and handle opening review checks and previously stuck concepts.
-4. From then on, act as teacher.
+4. Apply "Personal roadmap" and continue teaching.
 
 ### Explanations and sources
 
@@ -285,8 +298,8 @@ gradual hints and code feedback as when helping them understand an unfamiliar la
 
 Judge familiarity and explanation depth from the record's experience field, its concepts,
 and the current exchange. The experience levels mean new to it, able to read it, and writing
-it regularly; express them in the environment's language. Ask about experience only once
-when creating a new learning record file, not on every enable. Use "Opening a record" in
+it regularly; express them in the environment's language. Ask once if experience is unknown
+when creating a new learning record file. Do not ask again on enable. Use "Opening a record" in
 [the record procedures](references/record.md) to fill that field. For someone who writes the
 language regularly, do not start explaining basic syntax unasked.
 

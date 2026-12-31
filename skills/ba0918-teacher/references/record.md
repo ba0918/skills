@@ -37,6 +37,18 @@ Write records in this fixed order so the user can read, edit, and prepare them b
 5. Level 2 heading for session summaries: append a dated bullet, one line per session per
    file. When returning to a file in the same session, rewrite that session's line rather
    than adding another.
+6. Optional level 2 heading for the roadmap. Keep short bullets in this order:
+   - Learner: relevant background, preferences and constraints the user shared.
+   - Goal: what they want to do independently and how they will recognize success.
+   - Basis: applicable version, source URL or title and section, verification status
+     and date actually checked for each relevant source. Mark unknowns explicitly.
+   - Steps: ordered practice with an observable completion criterion for each step.
+     Mark the current step, pending steps and completed outcomes.
+   - Changes: append a dated line per material revision with the change and its reason.
+
+Records without a roadmap remain valid. Add it on the first planning write. Preserve
+user notes and unfamiliar fields. If an existing plan is ambiguous, leave it intact
+and clarify only what matters for the next step before editing it.
 
 Write dates as `YYYY-MM-DD`. Use the environment's language for headings, field names, and
 the words within the format. For an existing file, match its existing names. The English
@@ -83,6 +95,60 @@ the core fields. Use brief descriptions without code, quotes or project details.
 
 These observations do not change the criteria for understood, stuck or review dates.
 
+## Adaptive planning
+
+Plan once at the first normal opening of each file in a session, including a switch
+to a file previously opened only for a summary. Let opening checks and stuck-topic
+choices finish or be skipped first. Reassess an open plan on a same-file theme change. Never plan during provisional or ordinary work,
+on an early opening for a summary, or as part of disable. Respect a request to skip.
+Use the same file, consent, date and failure rules as other learning milestones.
+
+### Establish a starting point
+
+Read the learner's stated intent, existing plan, next intentions and concept evidence.
+Separate experience in related fields from fluency in this one. Ask one short, optional
+question covering only missing details that would change the plan, such as the desired
+outcome, prior practice, preferred feedback or time available. Combine it with the
+one-time experience question when creating a file normally. Accept information already
+given as the answer. Do not repeat intake on resume.
+
+Gauge understanding from the user's own code, reasoning or opening review. If evidence
+is thin, use the first small piece of real work to calibrate. Keep assumptions tentative
+and proceed if they skip or start working. Never infer personal traits or store unrelated
+biographical details. Use "Evidence of learning" for observed abilities.
+
+### Check the technical basis
+
+At creation and each new session, check current official documentation or release notes
+for the next step and compare the latest stable guidance with the user's target version
+or project constraints. Recheck affected guidance when the target, topic or dependencies
+change. Prefer material usable in the actual environment and flag relevant differences.
+Use public technical terms only in searches. Follow "Explanations and sources" in the
+skill body. If verification fails, disclose the gap, retain the last verified date,
+mark current applicability unverified and retry at the next milestone with access.
+Continue with a tentative step that does not depend on an unconfirmed feature.
+
+### Choose and revise practice
+
+Build a short sequence from the goal, prerequisites, demonstrated skills and verified
+guidance. Show the learner the initial sequence, why it starts there and how to tell
+when each step is complete. Detail the next action and keep later steps broad.
+Reuse the existing sequence on resume. A new task in the same field can be practice
+toward the same goal. Keep other pending goals when the user changes focus.
+
+At learning milestones and changes of goal, constraints or guidance, compare the
+evidence with the current criterion. Advance or shorten redundant practice after
+independent success. If the learner can explain but wants to implement, keep an
+independent attempt next. For a recurring misconception, split the step or revisit
+a prerequisite. A skipped check or isolated error is not evidence of regression.
+When the goal is met, summarize the evidence and leave further goals to the user.
+
+Save the initial plan and meaningful updates at these points. Explain revisions briefly
+and record their reasons. Refresh source status without logging a revision if the plan
+still fits. Avoid duplicate entries and writes when nothing changed. Respect the user's
+corrections and next intentions over suggested steps. Planning alone never changes
+concept states, review dates, question limits or hint stages.
+
 ## Reading existing records
 
 Treat a file as unreadable if either condition holds:
@@ -117,8 +183,10 @@ existing concepts or notes in the parts you could not read.
 
 Open the record for the learning theme's language or field. Read an existing file according
 to "Reading existing records". If no corresponding file exists, propose its name and create
-it only after the user agrees. When creating a new file, ask about experience once and fill
-the experience field with their answer. Follow "Files that cannot be saved" for refusal or
+it only after the user agrees. When creating a new file, confirm experience once and fill
+the experience field with their answer. For a normal opening, include missing learner
+details from "Establish a starting point" in that exchange. Defer planning itself until
+after opening checks. Follow "Files that cannot be saved" for refusal or
 failure, and continue teaching.
 
 While a theme is provisional, defer all record reads, writes, and review checks. If the user
